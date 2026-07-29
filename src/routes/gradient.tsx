@@ -11,13 +11,13 @@ import { useToast } from '@/components/ui/Toast'
 const presets: Preset[] = [
   { name: '极光', colors: ['#00ff87', '#60efff', '#ff00ea'], background: '#0a0a1a' },
   { name: '日落', colors: ['#ff6b6b', '#feca57', '#ff9ff3'], background: '#1a0a0a' },
-  { name: '海洋', colors: ['#667eea', '#764ba2', '#6B8DD6'], background: '#0a0a2e' },
+  { name: '电压', colors: ['#c8f135', '#5eead4', '#38bdf8'], background: '#0a120e' },
   { name: '森林', colors: ['#11998e', '#38ef7d', '#56ab2f'], background: '#0a1a0a' },
-  { name: '薰衣草', colors: ['#a18cd1', '#fbc2eb', '#a6c1ee'], background: '#1a0a2e' },
+  { name: '信号', colors: ['#ff4d4d', '#ff8a5c', '#ffd166'], background: '#120808' },
   { name: '火焰', colors: ['#f12711', '#f5af19', '#eb3349'], background: '#1a0a0a' },
   { name: '糖果', colors: ['#ff6a88', '#ff99ac', '#ffb3c1'], background: '#fff0f3' },
   { name: '深空', colors: ['#2c3e50', '#4ca1af', '#2c3e50'], background: '#0d1117' },
-  { name: '晨曦', colors: ['#ffecd2', '#fcb69f', '#fbc2eb'], background: '#fff5f5' },
+  { name: '晨曦', colors: ['#ffecd2', '#fcb69f', '#86efac'], background: '#fff8f2' },
   { name: '霓虹', colors: ['#00f5ff', '#ff00ff', '#ffff00'], background: '#0a0a0a' },
 ]
 
@@ -41,11 +41,11 @@ function generateRandomBlobs(colors: string[]): ColorBlob[] {
 function GradientGenerator() {
   const { addToast } = useToast()
   const [blobs, setBlobs] = useState<ColorBlob[]>(() =>
-    generateRandomBlobs(presets[0].colors)
+    generateRandomBlobs(presets[2].colors)
   )
-  const [background, setBackground] = useState(presets[0].background)
+  const [background, setBackground] = useState(presets[2].background)
   const [blurAmount, setBlurAmount] = useState(80)
-  const [activePreset, setActivePreset] = useState<string | null>(presets[0].name)
+  const [activePreset, setActivePreset] = useState<string | null>(presets[2].name)
   const [presetsExpanded, setPresetsExpanded] = useState(false)
 
   const applyPreset = useCallback((preset: Preset) => {
@@ -143,18 +143,23 @@ function GradientGenerator() {
   }, [blobs, background, blurAmount, addToast])
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-12 animate-in fade-in duration-500">
+    <div className="min-h-screen bg-[#f4f7f2] pt-24 pb-16 px-5 md:px-10 lg:px-14">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2 bg-linear-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
-            弥散渐变生成器
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            创建柔和、梦幻的弥散渐变效果
+        <header className="mb-10 md:mb-12 max-w-3xl animate-rise">
+          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6b7c30] mb-3">
+            Generator
           </p>
-        </div>
+          <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tighter text-[#0c1210] leading-[0.95]">
+            弥散渐变
+            <br />
+            <span className="text-[#8a9a2e]">生成器</span>
+          </h1>
+          <p className="mt-4 text-lg text-[#0c1210]/55 font-medium max-w-xl">
+            铺满色场，调模糊，导出一张有呼吸感的渐变图。
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
           <GradientPreview
             blobs={blobs}
             background={background}

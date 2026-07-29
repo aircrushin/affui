@@ -31,12 +31,12 @@ export function GradientPreview({
   }
 
   return (
-    <div className="lg:col-span-2 space-y-4">
+    <div className="lg:col-span-2 space-y-4 animate-rise-delay-1">
       <div
         ref={canvasRef}
         data-preview="true"
-        className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-2 border-border/50 group"
-        style={{ backgroundColor: background }}
+        className="relative w-full aspect-video overflow-hidden border-2 border-[#0c1210]/10 shadow-[0_32px_80px_-28px_rgba(12,18,16,0.45)] group"
+        style={{ backgroundColor: background, borderRadius: '0.75rem' }}
       >
         {blobs.map((blob) => (
           <div
@@ -50,31 +50,35 @@ export function GradientPreview({
               top: `${blob.y}%`,
               transform: 'translate(-50%, -50%)',
               filter: `blur(${blurAmount}px)`,
-              opacity: 0.8,
+              opacity: 0.85,
             }}
           />
         ))}
+        <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity bg-linear-to-t from-black/40 to-transparent pointer-events-none">
+          <p className="text-white/90 text-xs font-semibold uppercase tracking-[0.2em]">
+            Live field
+          </p>
+        </div>
       </div>
 
-      {/* 操作按钮 */}
       <div className="flex flex-wrap gap-3">
         <Button
           onClick={onRandomize}
-          variant="secondary"
+          variant="outline"
           size="lg"
-          className="flex-1 sm:flex-none"
+          className="flex-1 sm:flex-none border-[#0c1210]/15"
         >
-          <Shuffle size={18} className="mr-2" />
+          <Shuffle size={18} />
           随机生成
         </Button>
         <Button
           onClick={handleDownload}
-          variant="primary"
+          variant="voltage"
           size="lg"
           disabled={isDownloading}
           className="flex-1 sm:flex-none"
         >
-          <Download size={18} className={`mr-2 ${isDownloading ? 'animate-bounce' : ''}`} />
+          <Download size={18} className={isDownloading ? 'animate-bounce' : ''} />
           {isDownloading ? '下载中...' : '下载图片'}
         </Button>
       </div>
