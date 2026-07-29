@@ -1,12 +1,14 @@
 import { Shuffle, Download } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { ColorBlob } from './types'
+import { GrainSettings, grainSvgDataUri } from './grain'
 import { Button } from '../ui/Button'
 
 interface GradientPreviewProps {
   blobs: ColorBlob[]
   background: string
   blurAmount: number
+  grain: GrainSettings
   onRandomize: () => void
   onDownload: () => void
 }
@@ -15,11 +17,13 @@ export function GradientPreview({
   blobs,
   background,
   blurAmount,
+  grain,
   onRandomize,
   onDownload,
 }: GradientPreviewProps) {
   const canvasRef = useRef<HTMLDivElement>(null)
   const [isDownloading, setIsDownloading] = useState(false)
+  const grainBg = useMemo(() => grainSvgDataUri(grain.style), [grain.style])
 
   const handleDownload = async () => {
     setIsDownloading(true)
@@ -54,9 +58,27 @@ export function GradientPreview({
             }}
           />
         ))}
+        {grain.amount > 0 && (
+          <div
+            aria-hidden
+            className="absolute inset-0 pointer-events-none mix-blend-overlay transition-opacity duration-500"
+            style={{
+              opacity: grain.amount / 100,
+              backgroundImage: grainBg,
+              backgroundRepeat: 'repeat',
+              backgroundSize:
+                grain.style === 'fine'
+                  ? '120px 120px'
+                  : grain.style === 'medium'
+                    ? '180px 180px'
+                    : '260px 260px',
+            }}
+          />
+        )}
         <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity bg-linear-to-t from-black/40 to-transparent pointer-events-none">
           <p className="text-white/90 text-xs font-semibold uppercase tracking-[0.2em]">
             Live field
+            {grain.amount > 0 ? ` · grain ${grain.amount}%` : ''}
           </p>
         </div>
       </div>

@@ -5,7 +5,11 @@ import {
   ControlPanel,
   type ColorBlob,
   type Preset,
+  type GrainSettings,
+  type GrainStyle,
+  randomGrainSettings,
 } from '@/components/gradient'
+import { applyGrainToCanvas } from '@/components/gradient/grain'
 import { useToast } from '@/components/ui/Toast'
 
 const presets: Preset[] = [
@@ -45,6 +49,7 @@ function GradientGenerator() {
   )
   const [background, setBackground] = useState(presets[2].background)
   const [blurAmount, setBlurAmount] = useState(80)
+  const [grain, setGrain] = useState<GrainSettings>({ amount: 18, style: 'medium' })
   const [activePreset, setActivePreset] = useState<string | null>(presets[2].name)
   const [presetsExpanded, setPresetsExpanded] = useState(false)
 
@@ -62,10 +67,16 @@ function GradientGenerator() {
     const bg = isDark
       ? `hsl(${Math.floor(Math.random() * 360)}, 20%, 8%)`
       : `hsl(${Math.floor(Math.random() * 360)}, 30%, 95%)`
+    const nextGrain = randomGrainSettings()
     setBlobs(generateRandomBlobs(colors))
     setBackground(bg)
+    setGrain(nextGrain)
     setActivePreset(null)
-    addToast({ type: 'info', message: '已生成随机渐变' })
+    const grainNote =
+      nextGrain.amount === 0
+        ? '无颗粒'
+        : `${nextGrain.style === 'fine' ? '细腻' : nextGrain.style === 'coarse' ? '粗糙' : '胶片'} ${nextGrain.amount}%`
+    addToast({ type: 'info', message: `已生成随机渐变 · ${grainNote}` })
   }, [addToast])
 
   const addBlob = useCallback(() => {
@@ -92,6 +103,14 @@ function GradientGenerator() {
       prev.map((b) => (b.id === id ? { ...b, ...updates } : b))
     )
     setActivePreset(null)
+  }, [])
+
+  const updateGrainAmount = useCallback((amount: number) => {
+    setGrain((prev) => ({ ...prev, amount }))
+  }, [])
+
+  const updateGrainStyle = useCallback((style: GrainStyle) => {
+    setGrain((prev) => ({ ...prev, style }))
   }, [])
 
   const downloadImage = useCallback(async () => {
@@ -134,13 +153,15 @@ function GradientGenerator() {
     ctx.drawImage(tempCanvas, 0, 0)
     ctx.filter = 'none'
 
+    applyGrainToCanvas(ctx, width, height, grain)
+
     const link = document.createElement('a')
     link.download = `gradient-${Date.now()}.png`
     link.href = canvas.toDataURL('image/png')
     link.click()
 
     addToast({ type: 'success', message: '图片下载成功！' })
-  }, [blobs, background, blurAmount, addToast])
+  }, [blobs, background, blurAmount, grain, addToast])
 
   return (
     <div className="min-h-screen bg-[#f4f7f2] pt-24 pb-16 px-5 md:px-10 lg:px-14">
@@ -155,7 +176,7 @@ function GradientGenerator() {
             <span className="text-[#8a9a2e]">生成器</span>
           </h1>
           <p className="mt-4 text-lg text-[#0c1210]/55 font-medium max-w-xl">
-            铺满色场，调模糊，导出一张有呼吸感的渐变图。
+            铺满色场，调模糊与颗粒，导出一张有呼吸感的渐变图。
           </p>
         </header>
 
@@ -164,6 +185,7 @@ function GradientGenerator() {
             blobs={blobs}
             background={background}
             blurAmount={blurAmount}
+            grain={grain}
             onRandomize={randomize}
             onDownload={downloadImage}
           />
@@ -174,6 +196,7 @@ function GradientGenerator() {
             blurAmount={blurAmount}
             background={background}
             blobs={blobs}
+            grain={grain}
             presetsExpanded={presetsExpanded}
             onSelectPreset={applyPreset}
             onTogglePresetsExpanded={() => setPresetsExpanded(!presetsExpanded)}
@@ -182,6 +205,8 @@ function GradientGenerator() {
               setBackground(color)
               setActivePreset(null)
             }}
+            onGrainAmountChange={updateGrainAmount}
+            onGrainStyleChange={updateGrainStyle}
             onAddBlob={addBlob}
             onUpdateBlob={updateBlob}
             onRemoveBlob={removeBlob}
