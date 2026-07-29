@@ -38,25 +38,25 @@ function LandingPage() {
       />
 
       {/* Hero — one composition: brand, headline, line, CTAs, full-bleed field */}
-      <section className="relative min-h-screen flex flex-col justify-end md:justify-center px-6 md:px-12 lg:px-16 pb-16 md:pb-24 pt-28">
+      <section className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-12 lg:px-16 py-28 md:py-24">
         <div className="max-w-6xl w-full">
-          <p className="font-display text-[clamp(4.5rem,18vw,14rem)] leading-[0.82] tracking-tighter font-extrabold animate-rise animate-brand-pulse select-none">
+          <p className="font-display text-[clamp(3.75rem,17vw,14rem)] leading-[0.82] tracking-tighter font-extrabold animate-rise animate-brand-pulse select-none">
             affui
           </p>
 
-          <h1 className="mt-6 md:mt-8 font-display text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl animate-rise-delay-1">
+          <h1 className="mt-5 md:mt-8 font-display text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl animate-rise-delay-1">
             让色彩呼吸
           </h1>
 
           <p
-            className={`mt-4 md:mt-5 text-lg md:text-xl max-w-xl leading-relaxed font-medium animate-rise-delay-2 ${
+            className={`mt-3 md:mt-5 text-base md:text-xl max-w-xl leading-relaxed font-medium animate-rise-delay-2 ${
               isDark ? 'text-white/70' : 'text-black/55'
             }`}
           >
             弥散渐变美学实验——极简界面，满幅色场，每一次交互都是光影律动。
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-8 md:mt-10 animate-rise-delay-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-7 md:mt-10 animate-rise-delay-3">
             <Button to="/gradient" variant="voltage" size="xl" className="group">
               立即体验
               <ArrowRight

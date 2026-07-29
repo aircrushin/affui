@@ -7,18 +7,18 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 px-5 md:px-8 py-5 flex items-center justify-between mix-blend-difference">
+      <header className="fixed top-0 left-0 right-0 z-40 px-5 md:px-8 py-4 flex items-center justify-between bg-[#f4f7f2]/55 backdrop-blur-xl border-b border-[#0c1210]/6">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsOpen(true)}
-            className="p-2 text-white hover:opacity-70 transition-opacity md:hidden"
+            className="p-2 text-[#0c1210] hover:opacity-60 transition-opacity md:hidden"
             aria-label="Open menu"
           >
             <Menu size={22} strokeWidth={2.25} />
           </button>
           <Link
             to="/"
-            className="font-display text-2xl md:text-3xl font-extrabold tracking-tighter text-white hover:opacity-80 transition-opacity"
+            className="font-display text-2xl md:text-3xl font-extrabold tracking-tighter text-[#0c1210] hover:opacity-70 transition-opacity"
           >
             affui
           </Link>
@@ -26,15 +26,21 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-1">
           <Link
             to="/"
-            className="px-4 py-2 text-sm font-semibold tracking-wide text-white/70 hover:text-white transition-colors"
-            activeProps={{ className: 'px-4 py-2 text-sm font-semibold tracking-wide text-white' }}
+            className="px-4 py-2 text-sm font-semibold tracking-wide text-[#0c1210]/50 hover:text-[#0c1210] transition-colors"
+            activeProps={{
+              className:
+                'px-4 py-2 text-sm font-semibold tracking-wide text-[#0c1210]',
+            }}
           >
             首页
           </Link>
           <Link
             to="/gradient"
-            className="px-4 py-2 text-sm font-semibold tracking-wide text-white/70 hover:text-white transition-colors"
-            activeProps={{ className: 'px-4 py-2 text-sm font-semibold tracking-wide text-white' }}
+            className="px-4 py-2 text-sm font-semibold tracking-wide text-[#0c1210]/50 hover:text-[#0c1210] transition-colors"
+            activeProps={{
+              className:
+                'px-4 py-2 text-sm font-semibold tracking-wide text-[#0c1210]',
+            }}
           >
             渐变
           </Link>
