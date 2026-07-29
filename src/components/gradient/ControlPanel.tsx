@@ -22,6 +22,26 @@ interface ControlPanelProps {
   onRemoveBlob: (id: string) => void
 }
 
+function Panel({
+  title,
+  children,
+  action,
+}: {
+  title: string
+  children: React.ReactNode
+  action?: React.ReactNode
+}) {
+  return (
+    <div className="bg-white/70 backdrop-blur-md rounded-xl p-5 border border-[#0c1210]/8 shadow-[0_12px_40px_-24px_rgba(12,18,16,0.35)]">
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="font-display font-bold text-sm tracking-tight">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </div>
+  )
+}
+
 export function ControlPanel({
   presets,
   activePreset,
@@ -38,8 +58,7 @@ export function ControlPanel({
   onRemoveBlob,
 }: ControlPanelProps) {
   return (
-    <div className="space-y-6">
-      {/* 风格预设 */}
+    <div className="space-y-5 animate-rise-delay-2">
       <PresetSelector
         presets={presets}
         activePreset={activePreset}
@@ -48,12 +67,14 @@ export function ControlPanel({
         onToggleExpanded={onTogglePresetsExpanded}
       />
 
-      {/* 模糊度 */}
-      <div className="bg-card rounded-xl p-5 border border-border shadow-sm">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="font-semibold text-sm">模糊度</h2>
-          <span className="text-xs text-muted-foreground font-mono">{blurAmount}px</span>
-        </div>
+      <Panel
+        title="模糊度"
+        action={
+          <span className="text-xs font-mono font-semibold text-[#6b7c30]">
+            {blurAmount}px
+          </span>
+        }
+      >
         <Slider
           min="20"
           max="150"
@@ -61,21 +82,16 @@ export function ControlPanel({
           onChange={(e) => onBlurAmountChange(Number(e.target.value))}
           className="w-full"
         />
-      </div>
+      </Panel>
 
-      {/* 背景色 */}
-      <div className="bg-card rounded-xl p-5 border border-border shadow-sm">
-        <h2 className="font-semibold text-sm mb-3">背景颜色</h2>
+      <Panel title="背景颜色">
         <div className="flex items-center gap-3">
-          <div className="relative group">
-            <input
-              type="color"
-              value={background}
-              onChange={(e) => onBackgroundChange(e.target.value)}
-              className="w-12 h-12 rounded-lg cursor-pointer border-2 border-border overflow-hidden"
-            />
-            <div className="absolute inset-0 rounded-lg ring-2 ring-border ring-offset-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-          </div>
+          <input
+            type="color"
+            value={background}
+            onChange={(e) => onBackgroundChange(e.target.value)}
+            className="w-12 h-12 rounded-md cursor-pointer border-2 border-[#0c1210]/10 overflow-hidden"
+          />
           <Input
             type="text"
             value={background}
@@ -84,21 +100,17 @@ export function ControlPanel({
             placeholder="#000000"
           />
         </div>
-      </div>
+      </Panel>
 
-      {/* 自定义颜色 */}
-      <div className="bg-card rounded-xl p-5 border border-border shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-sm">自定义颜色</h2>
-          <Button
-            onClick={onAddBlob}
-            variant="outline"
-            size="sm"
-          >
-            <Plus size={16} className="mr-1" />
+      <Panel
+        title="自定义颜色"
+        action={
+          <Button onClick={onAddBlob} variant="outline" size="sm">
+            <Plus size={16} />
             添加
           </Button>
-        </div>
+        }
+      >
         <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
           {blobs.map((blob, index) => (
             <ColorControl
@@ -112,7 +124,7 @@ export function ControlPanel({
             />
           ))}
         </div>
-      </div>
+      </Panel>
     </div>
   )
 }

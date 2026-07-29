@@ -18,21 +18,39 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'affui - 弥散渐变美学视觉实验',
+        title: 'affui — 弥散渐变美学视觉实验',
       },
       {
         name: 'description',
-        content: 'affui 是一个基于弥散渐变美学的视觉实验项目，探索极致柔和、灵动交互的现代 UI 设计。',
+        content:
+          'affui 是一个基于弥散渐变美学的视觉实验项目，探索大胆排版与柔和色场并存的现代 UI。',
       },
       {
         name: 'keywords',
         content: 'affui, 弥散渐变, UI设计, 美学, React, TanStack Start, 视觉实验',
+      },
+      {
+        name: 'theme-color',
+        content: '#c8f135',
       },
     ],
     links: [
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@500;600;700;800&display=swap',
       },
     ],
   }),
@@ -42,7 +60,7 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <head>
         <HeadContent />
       </head>

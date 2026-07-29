@@ -1,4 +1,4 @@
-import { Shuffle, X, Sparkles, Check } from 'lucide-react'
+import { Shuffle, X, Check } from 'lucide-react'
 import { ColorTheme, colorThemes } from './types'
 
 interface ThemeControlProps {
@@ -19,103 +19,99 @@ export function ThemeControl({
 }: ThemeControlProps) {
   return (
     <>
-      {/* Backdrop */}
       <div
-        className={`fixed inset-0 z-30 bg-black/20 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed inset-0 z-30 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={onToggle}
       />
 
-      {/* Theme Panel */}
       <div
-        className={`fixed top-1/2 right-6 -translate-y-1/2 z-40 bg-white/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.25)] border border-white/60 p-5 transition-all duration-500 ease-out ${
+        className={`fixed top-1/2 right-4 md:right-6 -translate-y-1/2 z-40 bg-[#0c1210] text-[#f4f7f2] rounded-xl shadow-2xl border border-white/10 p-5 transition-all duration-400 ease-out ${
           isOpen
             ? 'opacity-100 translate-x-0 scale-100 pointer-events-auto'
             : 'opacity-0 translate-x-8 scale-95 pointer-events-none'
         }`}
-        style={{ width: '320px' }}
+        style={{ width: 'min(320px, calc(100vw - 2rem))' }}
       >
         <div className="space-y-5">
-          {/* Header */}
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                <Sparkles size={16} className="text-white" />
-              </div>
-              <h3 className="font-bold text-lg text-slate-800">色彩主题</h3>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--voltage)]">
+                Theme
+              </p>
+              <h3 className="font-display font-bold text-xl tracking-tight mt-0.5">色彩主题</h3>
             </div>
             <button
               onClick={onToggle}
-              className="p-2 rounded-xl hover:bg-slate-100/80 transition-all duration-200 group"
+              className="p-2 rounded-md hover:bg-white/10 transition-colors"
               title="关闭"
             >
-              <X size={18} className="text-slate-400 group-hover:text-slate-600 transition-colors" />
+              <X size={18} className="text-white/50" />
             </button>
           </div>
 
-          {/* Current Theme Display */}
-          <div className="relative p-3 bg-gradient-to-br from-slate-50 to-slate-100/50 rounded-2xl border border-slate-100">
-            <p className="text-xs text-slate-500 font-medium mb-2.5 uppercase tracking-wider">当前主题</p>
-            <div className="flex gap-2">
+          <div className="p-3 rounded-lg bg-white/5 border border-white/10">
+            <p className="text-[10px] text-white/40 font-semibold uppercase tracking-wider mb-2">
+              当前 · {currentTheme.name}
+            </p>
+            <div className="flex gap-1.5">
               {currentTheme.colors.map((color, i) => (
                 <div
                   key={i}
-                  className="flex-1 h-10 rounded-xl shadow-sm transition-all duration-300 hover:scale-110 hover:shadow-md cursor-pointer"
-                  style={{ 
-                    backgroundColor: color,
-                    boxShadow: `0 4px 12px -2px ${color}40`
-                  }}
+                  className="flex-1 h-9 rounded-md transition-transform hover:scale-105"
+                  style={{ backgroundColor: color }}
                   title={color}
                 />
               ))}
             </div>
-            <p className="text-sm text-slate-700 font-semibold mt-3 text-center">{currentTheme.name}</p>
           </div>
 
-          {/* Random Theme Button */}
           <button
             onClick={onRandomTheme}
-            className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-semibold flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full py-3 px-4 rounded-md bg-[var(--voltage)] text-[var(--ink)] font-bold flex items-center justify-center gap-2 hover:brightness-105 transition-all active:scale-[0.98]"
           >
-            <Shuffle size={18} className="animate-pulse" />
+            <Shuffle size={17} />
             随机生成主题
           </button>
 
-          {/* Theme Grid */}
           <div className="space-y-3">
-            <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">预设主题</p>
-            <div className="grid grid-cols-2 gap-3 max-h-56 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+            <p className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">
+              预设主题
+            </p>
+            <div className="grid grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1">
               {colorThemes.map((theme) => {
                 const isSelected = currentTheme.id === theme.id
                 return (
                   <button
                     key={theme.id}
                     onClick={() => onThemeChange(theme)}
-                    className={`relative p-3 rounded-2xl border-2 transition-all duration-300 hover:scale-[1.03] group ${
+                    className={`relative p-2.5 rounded-lg border transition-all duration-200 hover:scale-[1.02] text-left ${
                       isSelected
-                        ? 'border-violet-500 bg-violet-50/50 shadow-lg shadow-violet-500/20'
-                        : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50/50'
+                        ? 'border-[var(--voltage)] bg-[var(--voltage)]/10'
+                        : 'border-white/10 hover:border-white/25 hover:bg-white/5'
                     }`}
                     title={theme.name}
                   >
                     {isSelected && (
-                      <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-violet-500 rounded-full flex items-center justify-center shadow-md">
-                        <Check size={12} className="text-white" />
+                      <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[var(--voltage)] rounded-full flex items-center justify-center">
+                        <Check size={11} className="text-[var(--ink)]" strokeWidth={3} />
                       </div>
                     )}
-                    <div className="flex gap-1 mb-2">
+                    <div className="flex gap-0.5 mb-2 overflow-hidden rounded-md">
                       {theme.colors.slice(0, 4).map((color, i) => (
                         <div
                           key={i}
-                          className="flex-1 h-7 rounded-lg first:rounded-l-xl last:rounded-r-xl transition-transform group-hover:scale-y-110"
+                          className="flex-1 h-6"
                           style={{ backgroundColor: color }}
                         />
                       ))}
                     </div>
-                    <p className={`text-xs font-medium truncate transition-colors ${
-                      isSelected ? 'text-violet-700' : 'text-slate-600 group-hover:text-slate-800'
-                    }`}>
+                    <p
+                      className={`text-xs font-semibold truncate ${
+                        isSelected ? 'text-[var(--voltage)]' : 'text-white/70'
+                      }`}
+                    >
                       {theme.name}
                     </p>
                   </button>

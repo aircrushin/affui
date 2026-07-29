@@ -17,24 +17,24 @@ export function PresetSelector({
   onToggleExpanded,
 }: PresetSelectorProps) {
   return (
-    <div className="bg-card rounded-xl p-5 border border-border shadow-sm">
-      <h2 className="font-semibold text-sm mb-4 flex items-center gap-2">
-        <Palette size={18} className="text-primary" />
+    <div className="bg-white/70 backdrop-blur-md rounded-xl p-5 border border-[#0c1210]/8 shadow-[0_12px_40px_-24px_rgba(12,18,16,0.35)]">
+      <h2 className="font-display font-bold text-sm tracking-tight mb-4 flex items-center gap-2">
+        <Palette size={16} className="text-[#8a9a2e]" />
         风格预设
       </h2>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5">
         {(expanded ? presets : presets.slice(0, 4)).map((preset) => (
           <button
             key={preset.name}
             onClick={() => onSelectPreset(preset)}
-            className={`relative p-3 rounded-lg border-2 transition-all duration-200 group hover:scale-[1.02] ${
+            className={`relative p-2.5 rounded-lg border-2 transition-all duration-200 group hover:scale-[1.02] text-left ${
               activePreset === preset.name
-                ? 'border-primary shadow-md bg-primary/5'
-                : 'border-border hover:border-primary/50'
+                ? 'border-[#0c1210] bg-[#0c1210] text-[#f4f7f2] shadow-md'
+                : 'border-[#0c1210]/10 hover:border-[#0c1210]/30'
             }`}
           >
             <div
-              className="w-full h-12 rounded-md mb-2 overflow-hidden shadow-inner"
+              className="w-full h-11 rounded-md mb-2 overflow-hidden"
               style={{ backgroundColor: preset.background }}
             >
               <div className="flex h-full">
@@ -47,9 +47,9 @@ export function PresetSelector({
                 ))}
               </div>
             </div>
-            <span className="text-sm font-medium">{preset.name}</span>
+            <span className="text-sm font-semibold">{preset.name}</span>
             {activePreset === preset.name && (
-              <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[var(--voltage)]" />
             )}
           </button>
         ))}
@@ -57,7 +57,7 @@ export function PresetSelector({
       {presets.length > 4 && (
         <button
           onClick={onToggleExpanded}
-          className="w-full mt-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-lg transition-all duration-200 flex items-center justify-center gap-1"
+          className="w-full mt-3 py-2 text-sm font-semibold text-[#0c1210]/50 hover:text-[#0c1210] hover:bg-[#0c1210]/5 rounded-md transition-all flex items-center justify-center gap-1"
         >
           {expanded ? '收起' : `展开更多 (${presets.length - 4})`}
           <ChevronDown
